@@ -51,7 +51,8 @@ time can be, as we were all freshman or transfer students trying to navigate our
 
 
 ## What We Learned
-- Restricting an api key to a domain address. 
+- Restricting an api key to a domain address.
+- Implement GPS routing through the Google Maps Platform and API.
 
 ## Setup and Installation
 <!--*Provide a clear, step-by-step guide to set up the project locally.*-->
