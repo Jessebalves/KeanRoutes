@@ -1,108 +1,138 @@
 <!DOCTYPE html>
-<html>
-    <head>
-    <meta charset = "UTF-8">
-    <meta name = "viewport" content="width=device-width, initial-scale =0.45">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>KeanRoutes</title>
-    <link rel = "stylesheet" href = "style.css">
-    </head>
-        <body>
-        <div class = "wrapper">
-            <header>
-                <br>
-                <div class = "tilte_container">
-                    <img src = "KeanRoutes_Images/krlogo.png" id = "kean_logo">
-                </div><br>
-                    <!--<img src="KeanRoutes_Images/slogan.png" id = "slogan-image">-->
-                <input type="text" id="navigationBarSearchBar" placeholder="What are you looking for..." style="width: 40%; padding: 8px; margin: 40px auto; display: block; border-radius: 10px;"><br>
-                <div class = "navigation_bar_container">
-                    <nav>
-                        <ul id="navigation_bar"></ul>
-                    </nav>
-            </header>
-        <main>
-                <br><br><br> 
-                    <!--<div class="controls">
-                        <input id="destination-input" type="text" placeholder="Enter destination..." />
-                        <button id="route-btn">Get Route</button>
-                    </div>-->
-                    <!--<div class="map_container">
-                        <div class="left-image-overlay">
-                            <img src="KeanRoutes_Images/left_map_visual.png" alt="Left Side Graphic" class="overlay-graphic">
-                        </div>-->
-                        <div id="map"></div>
-                        <button id="recenter-btn" onclick="recenterMap()">
-                        ⦿
-                        </button>
-                        <br>
-                        <div class="controls">
-                            <input style = "width:400px;" id="destination-input" type="text" placeholder="Enter destination..."/>
-                            <button id="route-btn" type="button">Get Route</button>
-                        </div>
-                        <div class="travel-mode">
-                            <label>
-                                <input style = "display:center;justify-content: center;" type="radio" name="mode" value="DRIVING" checked />
-                                Drive
-                            </label>
-                            <label>
-                                <input style = "display:center;justify-content: center;" type="radio" name="mode" value="WALKING"/>
-                                Walk
-                            </label>
-                        </div>
-                        <!--<div class="right-image-overlay">
-                            <img src="KeanRoutes_Images/right_map_visual.png" alt="Find Your Kean Way Visual" class="overlay-graphic right-side-graphic">
-                        </div>-->
-                    </div>
 
-                    
-                <div class="text_container">
-                    <!--<h3 id="testo">Longitude and Latitude</h3>-->
-                    <!--<div id="output"></div>-->
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrapper">
+
+    <!-- ============ HEADER ============ -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="tilte_container">
+                <img src="KeanRoutes_Images/krlogo.png" id="kean_logo" alt="KeanRoutes">
+            </div>
+
+            <div class="search-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+                </svg>
+                <input type="text" id="navigationBarSearchBar" placeholder="What are you looking for..." autocomplete="off">
+            </div>
+
+            <!-- Navbar is generated into #navigation_bar by navGenerator.js -->
+            <div class="navigation_bar_container">
+                <nav aria-label="Campus directory">
+                    <ul id="navigation_bar"></ul>
+                </nav>
+            </div>
+            <p id="navNoResults" class="nav-empty" hidden></p>
+        </div>
+    </header>
+
+    <!-- ============ MAIN ============ -->
+    <main class="app">
+
+        <!-- Map -->
+        <section class="map-card">
+            <div class="map_container">
+                <div id="map"></div>
+                <button id="recenter-btn" type="button" onclick="recenterMap()" aria-label="Recenter map" title="Recenter map">
+                    ⦿
+                </button>
+            </div>
+        </section>
+
+        <!-- Side panel -->
+        <aside class="panel">
+            <div class="panel-card">
+                <span class="eyebrow">Navigate</span>
+                <h2 class="panel-title">Plan your route</h2>
+
+                <div class="controls">
+                    <input id="destination-input" type="text" placeholder="Enter destination..." autocomplete="off">
+                    <button id="route-btn" type="button">Get Route</button>
+                </div>
+
+                <div class="travel-mode" role="radiogroup" aria-label="Travel mode">
+                    <label>
+                        <input type="radio" name="mode" value="DRIVING" checked>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6.5 17v2M17.5 17v2M4 13l2-5.5A2 2 0 0 1 7.9 6h8.2a2 2 0 0 1 1.9 1.5L20 13v4H4z"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></svg>
+                        <span>Drive</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="mode" value="WALKING">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v3M9 12l1.5-4.5L14 9l2 3M10.5 7.5L8 9v3"/></svg>
+                        <span>Walk</span>
+                    </label>
+                </div>
+
+                <!-- Location status (written by map.js) -->
+                <p id="output" class="status" role="status" aria-live="polite" data-state="pending">Loading map…</p>
+            </div>
+
+            <div class="panel-card text_container">
+                <div class="info-block">
                     <h3>Location Description:</h3>
-                    <p style = "color:white;" id = "descriptions"></p>
+                    <p id="descriptions"></p>
+                </div>
+
+                <div class="stats">
                     <h3 id="time">Time:</h3>
                     <h3 id="distance">Distance:</h3>
-                    </div>
-                    <br>
-        </main>
-        <!--Map-->
-        <script src="js/map.js"></script>
-        <br>
-        <footer>
-            <h2>Developers</h2><br>
-            <!--team members-->
-
-                <div class = "dev_contain" id="teamContainer"></div>
-
-                <img src="KeanRoutes_Images/slogan.png" id = "slogan-image">
-                <div class="wave-container">
-                    <div class="wave" id="wave1"></div>
-                    <div class="wave" id="wave2"></div>
-                    <div class="wave" id="wave3"></div>
-                    <div class="wave" id="wave4"></div>
-                    <div class="wave" id="wave5"></div>
-                    <div class="wave" id="wave6"></div>
-                    <div class="wave" id="wave7"></div>
-                    <div class="wave" id="wave8"></div>
-                    <div class="wave" id="wave9"></div>
-                    <div class="wave" id="wave10"></div>
                 </div>
-        </footer>
-        <!--Loading all data/locations from data.js-->
-        <script src="js/data.js"></script>
-        <!--Loading team members generator script-->
-        <script src="js/teamMember.js"></script>
-        <!--Calling the navbar Generator script, introducing it in line 20-->
-        <script src="js/navGenerator.js"></script>
-            <link rel="preconnect" href="https://fonts.googleapis.com">
-            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-            <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=JetBrains+Mono:wght@700&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+            </div>
+        </aside>
+    </main>
 
-            <link rel="stylesheet" href="styles.css">
-        </head>
-    </div>
+    <!--Map-->
+    <script src="js/map.js"></script>
 
-    <!--Load google maps javaScript with places library (More options for customizing the map)-->
+    <!-- ============ FOOTER ============ -->
+    <footer>
+        <div class="footer-inner">
+            <span class="eyebrow">Meet the team</span>
+            <h2>Developers</h2>
+
+            <!--team members (generated by teamMember.js)-->
+            <div class="dev_contain" id="teamContainer"></div>
+
+            <img src="KeanRoutes_Images/slogan.png" id="slogan-image" alt="Find your Kean way">
+        </div>
+
+        <div class="wave-container">
+            <div class="wave" id="wave1"></div>
+            <div class="wave" id="wave2"></div>
+            <div class="wave" id="wave3"></div>
+            <div class="wave" id="wave4"></div>
+            <div class="wave" id="wave5"></div>
+            <div class="wave" id="wave6"></div>
+            <div class="wave" id="wave7"></div>
+            <div class="wave" id="wave8"></div>
+            <div class="wave" id="wave9"></div>
+            <div class="wave" id="wave10"></div>
+        </div>
+    </footer>
+
+    <!--Loading all data/locations from data.js-->
+    <script src="js/data.js"></script>
+    <!--Loading team members generator script-->
+    <script src="js/teamMember.js"></script>
+    <!--Navbar generator script (fills #navigation_bar)-->
+    <script src="js/navGenerator.js"></script>
+</div>
+
+<!--Load google maps javaScript with places library-->
     <script
     async
     defer
@@ -110,5 +140,5 @@
     </script>
     <script src = "js/index.js"></script>
     <script src = "js/navbarEvents.js"></script>
-    </body>
+</body>
 </html>
